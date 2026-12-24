@@ -6,7 +6,7 @@ Personal website and blog of Thijs Talboom, built as a static site with
 
 ## Development
 
-Requires Node.js 22.23.4 or newer.
+Requires Node.js 26 (26.15.1 or newer). With nvm, run `nvm use`.
 
 | Command           | Action                                      |
 | :---------------- | :------------------------------------------ |
