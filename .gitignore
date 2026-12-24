@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 .vscode/
 .vs/
+
+# OpenTofu
+.terraform/
+*.tfplan

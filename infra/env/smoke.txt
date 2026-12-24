@@ -1,0 +1,9 @@
+# host           path              status  redirects to
+talboom.eu       /                 200
+talboom.eu       /blogs            200
+talboom.eu       /blogs/           200
+talboom.eu       /projects         200
+talboom.eu       /resume           200
+talboom.eu       /no-such-page     404
+talboom.eu       /analytics.php    204
+www.talboom.eu   /resume?a=b       301     https://talboom.eu/resume?a=b
