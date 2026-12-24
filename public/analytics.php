@@ -64,10 +64,9 @@ try {
     echo json_encode(['success' => true]);
 
 } catch (PDOException $e) {
+    // Log details server-side only; never expose them to the client
+    error_log('Analytics database error: ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode([
-        'error' => 'Database error',
-        'message' => $e->getMessage()
-    ]);
+    echo json_encode(['error' => 'Server error']);
 }
 ?>

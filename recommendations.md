@@ -2,6 +2,10 @@
 
 This document contains recommendations for improving the talboom.eu portfolio website based on a comprehensive code review conducted on 2025-11-18.
 
+> **Update 2026-12-24:** The analytics error handling (4.1) and README (5.1) items are done.
+> The site now runs on Astro 7 and Tailwind CSS 4, so version numbers and Astro/Tailwind
+> snippets below may be outdated.
+
 ## Executive Summary
 
 The repository is well-structured with modern tooling (Astro 5, React 19, TypeScript, Tailwind CSS). The codebase demonstrates clean component architecture and good responsive design practices. However, there are opportunities to improve code quality, maintainability, and development workflow through better tooling configuration and testing practices.

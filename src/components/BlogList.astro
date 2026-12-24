@@ -25,9 +25,9 @@ const format = (date: Date) =>
       {post.data.image && <img src={post.data.image} alt="" />}
       <div>
         <p class="date">{format(post.data.date)}</p>
-        <h2 class="title"><a href={`/blog/${post.slug}`}>{post.data.title}</a></h2>
+        <h2 class="title"><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
         <p class="text">{post.data.description}</p>
-        <a class="link" href={`/blog/${post.slug}`} aria-label={`Read the post: ${post.data.title}`}>Read the post</a>
+        <a class="link" href={`/blog/${post.id}`} aria-label={`Read the post: ${post.data.title}`}>Read the post</a>
       </div>
     </article>
   ))}
