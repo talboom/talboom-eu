@@ -3,8 +3,8 @@ export interface Props {
   title: string;
   /** "2019 - 2021 | Company" */
   subtitle: string;
-  image: { src: string; alt: string };
-  list: string[];
+  image?: { src: string; alt: string };
+  list?: string[];
 }
 
 const { title, subtitle, image, list } = Astro.props;
@@ -15,10 +15,12 @@ const [years, company] = subtitle.split(' | ');
   <p class="years">{years}</p>
   <div>
     <h3 class="heading">{title}</h3>
-    <p class="company"><img src={image.src} alt="" width="22" height="22" />{company}</p>
-    <ul>
-      {list.map((item) => <li>{item}</li>)}
-    </ul>
+    <p class="company">{image && <img src={image.src} alt="" width="22" height="22" />}{company}</p>
+    {list && (
+      <ul>
+        {list.map((item) => <li>{item}</li>)}
+      </ul>
+    )}
   </div>
 </li>
 
