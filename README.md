@@ -1,7 +1,8 @@
 # talboom.eu
 
 Personal website and blog of Thijs Talboom, built as a static site with
-[Astro](https://astro.build), React (navigation bar only) and Tailwind CSS 4.
+[Astro](https://astro.build). The look is described in the
+[design system](docs/design-system.md).
 
 ## Development
 
@@ -21,7 +22,10 @@ Requires Node.js 22.23.4 or newer.
 - `src/components/`, `src/layouts/`: shared markup
 - `src/content/blog/`: blog posts in Markdown
 - `src/content.config.ts`: blog frontmatter schema
-- `src/styles/global.css`: Tailwind setup and theme
+- `src/data/projects.ts`: projects on the homepage and projects page
+- `src/styles/system.css`: design tokens and base styles
+- `src/styles/global.css`: Tailwind CSS 4 setup (its reset is what the site uses)
+- `scripts/illustrations.py`: draws the illustrations
 - `public/`: files copied as-is, including the analytics script
 
 ## Blog posts

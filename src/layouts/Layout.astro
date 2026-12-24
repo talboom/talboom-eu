@@ -1,15 +1,13 @@
 ---
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import '../styles/system.css';
 
 export interface Props {
   title: string;
   description?: string;
 }
 
-// A page that fills the "hero" slot brings its own navigation
-const hasHero = Astro.slots.has('hero');
 const { title, description = "Thijs Talboom" } = Astro.props;
 ---
 
@@ -24,9 +22,9 @@ const { title, description = "Thijs Talboom" } = Astro.props;
     <title>{title}</title>
     <script is:inline src="/analytics.js" defer></script>
   </head>
-  <body class="bg-white text-gray-900 font-sans">
-    {hasHero ? <slot name="hero" /> : <Navbar client:load />}
-    <main class={hasHero ? undefined : 'pt-16'}>
+  <body>
+    <slot name="header" />
+    <main>
       <slot />
     </main>
     <Footer />

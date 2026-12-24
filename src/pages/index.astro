@@ -1,90 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import NowNextLater from '../components/NowNextLater.astro';
+import Band from '../components/Band.astro';
 import BlogList from '../components/BlogList.astro';
+import Hero from '../components/Hero.astro';
+import Product from '../components/Product.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { nowNextLater, otisAndLeah, sideProjects } from '../data/projects';
 ---
 
 <Layout title="Thijs Talboom">
-  <Hero slot="hero" />
+  <Hero slot="header" />
 
-  <NowNextLater />
+  <Product project={nowNextLater} tone="apricot" />
+  <Product project={otisAndLeah} tone="blush" />
 
-  <!-- Features Posts Section -->
-  <section id="features" class="px-6 sm:px-12 lg:px-24 py-12">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 inline-block">
-        Featured Posts
-      </h2>
+  <Band tone="plum" id="features">
+    <BlogList featured limit={1} />
+    <p class="more"><a class="link" href="/blogs">All posts</a></p>
+  </Band>
 
-      <BlogList variant="featured" limit={1} />
-    
-      <div class="mb-8"></div>
-
-      <div class="all-posts-btn-wrapper">
-        <a
-          href="/blogs"
-          class="inline-block text-blue-600 hover:text-blue-800 transition-colors font-medium"
-        >
-          All posts →
-        </a>
-      </div>
+  <Band tone="blush" id="projects" labelledby="projects-title">
+    <h2 class="title" id="projects-title">Side projects</h2>
+    <div class="cards">
+      {sideProjects.map((project) => <ProjectCard project={project} />)}
     </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="px-6 sm:px-12 lg:px-24 py-12 bg-blue-50">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 inline-block">
-        Projects
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="group">
-          <h3 class="text-lg font-medium text-gray-900 mb-2">
-            <a
-              href="https://signalbadge.eu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-blue-600 transition-colors"
-            >
-              Also on Signal / Ook op Signal →
-            </a>
-          </h3>
-          <p class="text-gray-600 text-sm">
-            A tool to create profile pictures with 'Ook op Signal' badges,
-            making the transition to Signal easier for Dutch users.
-          </p>
-        </div>
-
-        <div class="group">
-          <h3 class="text-lg font-medium text-gray-900 mb-2">
-            <a
-              href="https://flightwatch.talboom.eu"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-blue-600 transition-colors"
-            >
-              FlightWatch →
-            </a>
-          </h3>
-          <p class="text-gray-600 text-sm">
-            Golf tournament management system for tracking multiple flights
-            and viewing live scores across different groups.
-          </p>
-        </div>
-      </div>
-
-      <div class="mb-8"></div>
-
-      <div class="all-projects-btn-wrapper">
-        <a
-          href="/projects"
-          class="inline-block text-blue-600 hover:text-blue-800 transition-colors font-medium"
-        >
-          All projects →
-        </a>
-      </div>
-    </div>
-  </section>
+  </Band>
 </Layout>
+
+<style>
+  .cards {
+    margin-top: 32px;
+  }
+
+  .more {
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-dark);
+  }
+</style>

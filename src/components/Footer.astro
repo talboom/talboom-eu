@@ -1,46 +1,53 @@
 ---
-// Footer can be a simple Astro component since it doesn't need interactivity
+import Wordmark from './Wordmark.astro';
+
+const links = [
+  { href: 'mailto:thijs@talboom.eu', label: 'Email' },
+  { href: 'https://www.linkedin.com/in/t-talboom/', label: 'LinkedIn' },
+  { href: 'https://github.com/talboom', label: 'GitHub' },
+  { href: 'https://www.strava.com/athletes/17288184', label: 'Strava' },
+];
 ---
 
-<footer class="bg-gray-900 text-white py-8 mt-16">
-  <div class="container mx-auto px-4 text-center">
-    <p class="text-gray-300">
-      Connect with me:
-      <a
-        href="mailto:thijs@talboom.eu"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-blue-400 hover:text-blue-300 transition-colors mx-2"
-      >
-        Email
-      </a>
-      |
-      <a
-        href="https://www.linkedin.com/in/t-talboom/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-blue-400 hover:text-blue-300 transition-colors mx-2"
-      >
-        LinkedIn
-      </a>
-      |
-      <a
-        href="https://github.com/talboom"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-blue-400 hover:text-blue-300 transition-colors mx-2"
-      >
-        GitHub
-      </a>
-      |
-      <a
-        href="https://www.strava.com/athletes/17288184"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-blue-400 hover:text-blue-300 transition-colors mx-2"
-      >
-        Strava
-      </a>
-    </p>
+<footer>
+  <div>
+    <p><Wordmark /></p>
+    <ul>
+      {links.map(({ href, label }) => (
+        <li><a class="link" href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
+      ))}
+    </ul>
   </div>
 </footer>
+
+<style>
+  footer {
+    padding: 52px var(--gutter);
+    background: var(--indigo);
+    color: var(--white);
+  }
+
+  div,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+  }
+
+  div {
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--content);
+    margin: 0 auto;
+    row-gap: 16px;
+  }
+
+  p {
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  a:hover {
+    color: var(--gold);
+  }
+</style>

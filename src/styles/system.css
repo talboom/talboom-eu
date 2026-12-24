@@ -1,0 +1,112 @@
+/* Talboom design system: tokens and base styles. See docs/design-system.md */
+
+@font-face {
+  font-family: 'Open Sans Variable';
+  src: url('/fonts/open-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  /* Grounds */
+  --indigo: #29244f;
+  --indigo-light: #433f78;
+  --plum: #4c3568;
+  --mauve: #6f4678;
+  --rose: #8f5078;
+  --coral: #d9826c;
+  --apricot: #efbd84;
+  --blush: #f8eff0;
+
+  /* Text and lines */
+  --white: #ffffff;
+  --gold: #f3cf9a;
+  --muted: #6a4a72;
+  --line-dark: #8b74a3;
+  --line-light: #dcc7d2;
+
+  /* Type */
+  --font: 'Open Sans Variable', 'Open Sans', Arial, sans-serif;
+  --text-display: clamp(36px, 6vw, 72px);
+  --text-title: clamp(30px, 4vw, 44px);
+  --text-heading: 24px;
+  --text-lead: 20px;
+  --text-body: 17px;
+  --text-small: 15px;
+
+  /* Space and shape */
+  --gutter: max(20px, 5vw);
+  --band: clamp(56px, 7vw, 88px);
+  --gap: clamp(32px, 4.5vw, 56px);
+  --content: 1080px;
+  --reading: 700px;
+  --radius: 10px;
+}
+
+body {
+  background: var(--indigo);
+  color: var(--indigo);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heading {
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.small {
+  font-size: var(--text-small);
+}
+
+.link {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Two columns that stack on small screens; the first holds a picture */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+  align-items: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--gap);
+}
+
+@media (max-width: 720px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

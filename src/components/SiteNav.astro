@@ -1,0 +1,85 @@
+---
+import Wordmark from './Wordmark.astro';
+
+export interface Props {
+  /** Hide the name on the homepage, where the headline already shows it */
+  showName?: boolean;
+}
+
+const { showName = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { href: '/resume', label: 'Resume' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blogs', label: 'Blog', also: '/blog/' },
+  { href: '/hobbies', label: 'Hobbies' },
+];
+---
+
+<nav aria-label="Main">
+  {showName && <a class="name" href="/" aria-label="Thijs Talboom, home"><Wordmark /></a>}
+  <ul>
+    {links.map(({ href, label, also }) => (
+      <li>
+        <a href={href} aria-current={path === href || (also && path.startsWith(also)) ? 'page' : undefined}>
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 28px;
+    padding: 18px var(--gutter) 0;
+    color: var(--white);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  a {
+    display: block;
+    padding-block: 11px;
+  }
+
+  .name {
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  a:hover,
+  a[aria-current] {
+    color: var(--gold);
+  }
+
+  a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  @media (max-width: 560px) {
+    nav {
+      padding-top: 12px;
+    }
+
+    .name + ul {
+      width: 100%;
+      margin-left: 0;
+      justify-content: space-between;
+      gap: 0 12px;
+    }
+  }
+</style>
