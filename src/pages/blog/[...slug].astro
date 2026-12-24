@@ -1,9 +1,11 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Band from '../../components/Band.astro';
+import PageHeader from '../../components/PageHeader.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => data.published);
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: post,
@@ -13,76 +15,148 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await post.render();
+const { title, description, introduction, date, readTime } = post.data;
 ---
 
-<Layout title={`${post.data.title} - Thijs Talboom`}>
-  <article>
-    <!-- Hero Section -->
-    <div class="py-8 sm:py-10 lg:py-12 bg-blue-50">
-      <div class="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24">
-        <!-- Navigation back -->
-        <div class="mb-8">
-          <a href="/blogs" class="text-blue-600 hover:text-blue-800 transition-colors font-medium">
-            ← Back to all posts
-          </a>
-        </div>
+<Layout title={`${title} - Thijs Talboom`} description={description}>
+  <PageHeader slot="header" title={title}>
+    <p class="meta">
+      <time datetime={date.toISOString().split('T')[0]}>
+        {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+      </time>
+      {readTime && <span>{readTime} min read</span>}
+    </p>
+  </PageHeader>
 
-        <!-- Article Header -->
-        <header class="text-center">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            {post.data.title}
-          </h1>
-          <div class="text-gray-600 mb-6 text-lg">
-            <time datetime={post.data.date.toISOString().split('T')[0]}>
-              {post.data.date.toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}
-            </time>
-            <span class="mx-3">·</span>
-            <span>{post.data.readTime} min read</span>
-          </div>
-          <div class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed space-y-4">
-            {(post.data.introduction ? post.data.introduction : post.data.description).split('\n\n').map((paragraph: string) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-        </header>
+  <Band tone="blush" reading>
+    <article>
+      <div class="intro">
+        {(introduction ?? description).split('\n\n').map((paragraph) => <p class="lead">{paragraph}</p>)}
+      </div>
+      <div class="article"><Content /></div>
+    </article>
+
+    <div class="author">
+      <img src="/images/profile_pic.JPG" alt="" width="64" height="64" />
+      <div>
+        <p class="name">Thijs Talboom</p>
+        <p class="small">
+          Engineering leader and marathon runner. Ten years at Picnic Technologies, now exploring what's next.
+        </p>
       </div>
     </div>
-
-    <!-- Article Content -->
-    <div class="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12">
-      <div class="prose prose-lg max-w-none
-                  prose-headings:text-gray-900 prose-headings:font-bold
-                  prose-headings:my-2
-                  prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-6
-                  prose-a:text-blue-600 prose-a:hover:text-blue-800 prose-a:transition-colors
-                  prose-ul:space-y-0 prose-li:text-gray-700 prose-li:my-0 prose-li:py-0
-                  prose-strong:text-gray-900 prose-strong:font-semibold
-                  prose-code:bg-gray-100 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm
-                  prose-pre:bg-gray-100 prose-pre:p-4 prose-pre:rounded-lg prose-pre:overflow-x-auto
-                  prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:pl-4 prose-blockquote:italic">
-        <Content />
-      </div>
-
-      <!-- Author bio -->
-      <div class="mt-12 pt-8 border-t border-gray-200">
-        <div class="flex items-center gap-4">
-          <img
-            src="/images/profile_pic.JPG"
-            alt="Thijs Talboom"
-            class="w-16 h-16 rounded-full object-cover"
-          />
-          <div>
-            <h3 class="font-semibold text-gray-900">Thijs Talboom</h3>
-            <p class="text-gray-600 text-sm">
-              Engineering leader and marathon runner. Ten years at Picnic Technologies, now exploring what's next.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
+    <p class="back"><a class="link" href="/blogs">All posts</a></p>
+  </Band>
 </Layout>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-weight: 600;
+  }
+
+  .intro {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .article {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .article :global(:is(p, ul, ol, pre, blockquote)) {
+    margin-bottom: 20px;
+  }
+
+  .article :global(:is(h2, h3)) {
+    margin: 40px 0 10px;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .article :global(h3) {
+    font-size: 22px;
+  }
+
+  .article :global(a) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .article :global(a:hover) {
+    text-decoration-thickness: 3px;
+  }
+
+  .article :global(strong) {
+    font-weight: 800;
+  }
+
+  .article :global(em) {
+    font-style: italic;
+  }
+
+  .article :global(:is(ul, ol)) {
+    padding-left: 26px;
+    list-style: disc;
+  }
+
+  .article :global(ol) {
+    list-style: decimal;
+  }
+
+  .article :global(li) {
+    margin-bottom: 6px;
+  }
+
+  .article :global(li::marker) {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .article :global(img) {
+    width: 100%;
+    margin: 28px 0;
+    border-radius: var(--radius);
+  }
+
+  .article :global(blockquote) {
+    font-size: var(--text-lead);
+    font-weight: 600;
+  }
+
+  .article :global(pre) {
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: var(--radius);
+    font-size: var(--text-small);
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .author img {
+    border-radius: 50%;
+  }
+
+  .name {
+    font-weight: 800;
+  }
+
+  .back {
+    margin-top: 20px;
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+export interface Props {
+  tone: 'apricot' | 'blush' | 'plum' | 'indigo';
+  id?: string;
+  labelledby?: string;
+  /** Narrow column for long text */
+  reading?: boolean;
+}
+
+const { tone, id, labelledby, reading = false } = Astro.props;
+---
+
+<section class:list={['band', tone]} id={id} aria-labelledby={labelledby}>
+  <div class:list={['inner', { reading }]}><slot /></div>
+</section>
+
+<style>
+  .band {
+    padding: var(--band) var(--gutter);
+  }
+
+  .inner {
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .reading {
+    max-width: var(--reading);
+  }
+
+  .apricot {
+    background: var(--apricot);
+    color: var(--indigo);
+  }
+
+  .blush {
+    background: var(--blush);
+    color: var(--indigo);
+  }
+
+  .plum {
+    background: var(--plum);
+    color: var(--white);
+  }
+
+  .indigo {
+    background: var(--indigo);
+    color: var(--white);
+  }
+</style>

@@ -1,61 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Band from '../components/Band.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <Layout title="Hobbies - Thijs Talboom">
-  <section class="px-6 sm:px-12 lg:px-24 py-12 sm:py-16 lg:py-24">
-    <div class="max-w-4xl mx-auto">
-      <!-- Navigation back -->
-      <div class="mb-8">
-        <a href="/" class="text-blue-600 hover:text-blue-800 transition-colors font-medium">
-          ← Back to home
-        </a>
-      </div>
+  <PageHeader slot="header" title="Hobbies & Interests" image="/images/runner.svg">
+    <p class="lead">What I enjoy doing outside of work and technology.</p>
+  </PageHeader>
 
-      <!-- Page Header -->
-      <div class="mb-12">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Hobbies & Interests</h1>
-        <p class="text-lg text-gray-600">
-          What I enjoy doing outside of work and technology.
-        </p>
-      </div>
+  <Band tone="apricot" labelledby="running-title">
+    <h2 class="title" id="running-title">Running</h2>
+    <p class="lead">
+      Passionate runner who enjoys both road running and trail running. I find running to be the
+      perfect way to clear my mind and stay healthy. You can follow my runs on Strava.
+    </p>
+    <a class="link" href="https://www.strava.com/athletes/17288184" target="_blank" rel="noopener noreferrer">
+      Follow me on Strava
+    </a>
+  </Band>
 
-      <!-- Hobbies Content -->
-      <div class="space-y-8">
-        <div class="group">
-          <h3 class="text-xl font-medium text-gray-900 mb-3">
-            <a
-              href="https://www.strava.com/athletes/17288184"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-blue-600 transition-colors"
-            >
-              Running →
-            </a>
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Passionate runner who enjoys both road running and trail running.
-            I find running to be the perfect way to clear my mind and stay healthy.
-            You can follow my runs on Strava.
-          </p>
-        </div>
-
-        <div class="group">
-          <h3 class="text-xl font-medium text-gray-900 mb-3">
-            <a
-              href="/projects"
-              class="hover:text-blue-600 transition-colors"
-            >
-              Side Projects →
-            </a>
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Building small web applications and tools in my spare time.
-            I enjoy experimenting with new technologies and solving interesting
-            problems through code.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Band tone="blush" labelledby="side-title">
+    <h2 class="title" id="side-title">Side Projects</h2>
+    <p class="lead">
+      Building small web applications and tools in my spare time. I enjoy experimenting with new
+      technologies and solving interesting problems through code.
+    </p>
+    <a class="link" href="/projects">See my projects</a>
+  </Band>
 </Layout>
+
+<style>
+  .lead {
+    max-width: var(--reading);
+    margin: 14px 0 10px;
+  }
+
+  :global(header) .lead {
+    margin-bottom: 0;
+  }
+</style>

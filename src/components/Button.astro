@@ -1,0 +1,52 @@
+---
+export interface Props {
+  href: string;
+  /** "light" on dark bands, "dark" on light bands */
+  tone?: 'light' | 'dark';
+  external?: boolean;
+}
+
+const { href, tone = 'light', external = false } = Astro.props;
+const newTab = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class:list={['button', tone]} href={href} {...newTab}><slot /></a>
+
+<style>
+  .button {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: var(--radius);
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .light {
+    background: var(--white);
+    color: var(--indigo);
+  }
+
+  .light:hover {
+    background: var(--gold);
+  }
+
+  .dark {
+    background: var(--indigo);
+    color: var(--white);
+  }
+
+  .dark:hover {
+    background: var(--plum);
+  }
+
+  .button:focus-visible {
+    outline-color: var(--indigo);
+    box-shadow: 0 0 0 3px var(--white);
+  }
+
+  .light:focus-visible {
+    outline-color: var(--gold);
+    box-shadow: none;
+  }
+</style>

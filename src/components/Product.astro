@@ -1,0 +1,52 @@
+---
+import Band, { type Props as BandProps } from './Band.astro';
+import Button from './Button.astro';
+import type { Project } from '../data/projects';
+
+export interface Props {
+  project: Project;
+  tone: BandProps['tone'];
+}
+
+const { project, tone } = Astro.props;
+const id = `${project.slug}-title`;
+const dark = tone === 'plum' || tone === 'indigo';
+---
+
+<Band tone={tone} labelledby={id}>
+  <div class="split">
+    <img src={project.image} width={project.width} height={project.height} alt={project.imageAlt} />
+    <div>
+      {project.status && <p class="status">{project.status}</p>}
+      <h2 class="title" id={id}>{project.name}</h2>
+      {project.story?.map((paragraph) => <p class="text">{paragraph}</p>)}
+      {project.href && (
+        <p class="action">
+          <Button href={project.href} tone={dark ? 'light' : 'dark'} external>{project.linkLabel}</Button>
+        </p>
+      )}
+    </div>
+  </div>
+</Band>
+
+<style>
+  img {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .status {
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .text {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .action {
+    margin-top: 24px;
+  }
+</style>

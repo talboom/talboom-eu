@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1565c0"/>
-  <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#fff">T</text>
+  <rect width="64" height="64" rx="12" fill="#4c3568"/>
+  <path d="M4 64C12 40 24 34 36 35S58 46 62 64Z" fill="#efbd84"/>
+  <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" font-family="'Open Sans', Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#fff">T</text>
 </svg>
