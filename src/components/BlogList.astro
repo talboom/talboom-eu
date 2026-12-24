@@ -2,98 +2,72 @@
 import { getCollection } from 'astro:content';
 
 export interface Props {
-  variant?: 'full' | 'featured';
+  /** Show only posts marked as featured */
+  featured?: boolean;
   limit?: number;
 }
 
-const { variant = 'full', limit } = Astro.props;
+const { featured = false, limit } = Astro.props;
 
-// Get all blog posts from content collection
-const allBlogPosts = await getCollection('blog');
+const posts = (await getCollection('blog', ({ data }) => data.published && (!featured || data.featured)))
+  .sort((a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime()
+  )
+  .slice(0, limit);
 
-// Map to consistent format and sort
-const blogs = allBlogPosts
-  .filter(post => post.data.published)
-  .map(post => ({
-    title: post.data.title,
-    featured: post.data.featured,
-    href: `/blog/${post.slug}`,
-    description: post.data.description,
-    introduction: post.data.introduction || post.data.description,
-    date: post.data.date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    }),
-    published: post.data.published,
-    image: post.data.image,
-  }))
-  .sort((a, b) => {
-    // Sort by date, with featured posts first
-    if (a.featured && !b.featured) return -1;
-    if (!a.featured && b.featured) return 1;
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
-
-const displayBlogs = limit ? blogs.slice(0, limit) : blogs;
-const featuredBlogs = limit ? blogs.filter(blog => blog.featured).slice(0, limit) : blogs.filter(blog => blog.featured);
-const isFeatured = variant === 'featured';
+const format = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-{isFeatured ? (
-  <!-- Featured Blog page list layout -->
-  <div class="space-y-8">
-    {featuredBlogs.map(blog => (
-      <a href={blog.href} class="hover:text-blue-600 transition-colors">
-        <article class="group flex gap-6 items-center">
-            {blog.image && (
-              <div class="hidden sm:block flex-[1]">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  class="w-full rounded-lg shadow-md object-cover aspect-square"
-                />
-              </div>
-            )}
-            <div class="flex-[3]">
-              <h2 class="text-xl font-medium text-gray-900 mb-2">
-                  {blog.title} →
-              </h2>
-              <p class="text-gray-600 mb-2">
-                {blog.description}
-              </p>
-              <time class="text-sm text-gray-500">{blog.date}</time>
-          </div>
-        </article>
-      </a>
-    ))}
-  </div>
-) : (
-  <!-- Full Blog page list layout -->
-  <div class="space-y-8">
-    {displayBlogs.map(blog => (
-       <a href={blog.href} class="hover:text-blue-600 transition-colors">
-        <article class="group flex gap-6 items-center">
-            {blog.image && (
-              <div class="hidden sm:block flex-[1]">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  class="w-full rounded-lg shadow-md object-cover aspect-square"
-                />
-              </div>
-            )}
-            <div class="flex-[3]">
-              <h2 class="text-xl font-medium text-gray-900 mb-2">
-                  {blog.title} →
-              </h2>
-              <p class="text-gray-600 mb-2">
-                {blog.description}
-              </p>
-              <time class="text-sm text-gray-500">{blog.date}</time>
-          </div>
-        </article>
-      </a>
-    ))}
-  </div>
-)}
+<div class="list">
+  {posts.map((post) => (
+    <article class:list={{ split: post.data.image }}>
+      {post.data.image && <img src={post.data.image} alt="" />}
+      <div>
+        <p class="date">{format(post.data.date)}</p>
+        <h2 class="title"><a href={`/blog/${post.slug}`}>{post.data.title}</a></h2>
+        <p class="text">{post.data.description}</p>
+        <a class="link" href={`/blog/${post.slug}`} aria-label={`Read the post: ${post.data.title}`}>Read the post</a>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .list {
+    display: grid;
+    gap: var(--band);
+  }
+
+  img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+  }
+
+  .date {
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .title {
+    font-size: clamp(26px, 3.2vw, 36px);
+  }
+
+  .title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+  }
+
+  .text {
+    margin: 14px 0 8px;
+    font-size: 18px;
+  }
+
+  @media (max-width: 720px) {
+    img {
+      max-height: 300px;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import type { Project } from '../data/projects';
+
+export interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article>
+  <img src={project.image} width={project.width} height={project.height} alt="" loading="lazy" />
+  <h3 class="heading">
+    {project.href ? (
+      <a href={project.href} target="_blank" rel="noopener noreferrer">{project.name}</a>
+    ) : project.name}
+  </h3>
+  <p>{project.summary}</p>
+  {(project.status || project.stack) && <p class="small note">{project.status ?? project.stack}</p>}
+</article>
+
+<style>
+  img {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 18px;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  h3 a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  h3 a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  p {
+    margin-top: 8px;
+  }
+
+  .note {
+    color: var(--muted);
+  }
+</style>

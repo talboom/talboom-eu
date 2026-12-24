@@ -1,0 +1,135 @@
+---
+import SiteNav from './SiteNav.astro';
+
+export interface Props {
+  title: string;
+  /** Faceted drawing from public/images */
+  image?: string;
+}
+
+const { title, image } = Astro.props;
+---
+
+<header>
+  <svg class="backdrop" aria-hidden="true" viewBox="0 0 1280 420" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="page-sun" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--coral)"></stop>
+        <stop offset="1" stop-color="var(--apricot)"></stop>
+      </linearGradient>
+      <linearGradient id="page-mauve" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--mauve)"></stop>
+        <stop offset="1" stop-color="var(--rose)"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M0 210C260 90 520 150 780 90S1160 30 1280 70V420H0Z" fill="url(#page-mauve)"></path>
+    {image && <path class="sun" d="M780 420C800 230 900 150 1010 152S1220 240 1240 420Z" fill="url(#page-sun)"></path>}
+    <path d="M0 372C300 320 640 420 1280 350V420H0Z" fill="var(--indigo)"></path>
+  </svg>
+
+  <SiteNav />
+
+  <div class:list={['content', { pictured: image }]}>
+    <div class="words">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+    {image && <div class="picture"><img src={image} alt="" /></div>}
+  </div>
+</header>
+
+<style>
+  header {
+    position: relative;
+    overflow: hidden;
+    background: var(--plum);
+    color: var(--white);
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  header > :global(nav) {
+    position: relative;
+  }
+
+  .content {
+    position: relative;
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 56px) 0 clamp(72px, 8vw, 104px);
+    width: calc(100% - 2 * var(--gutter));
+  }
+
+  .pictured {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--gap);
+    align-items: end;
+    padding-bottom: 20px;
+  }
+
+  .pictured .words {
+    align-self: center;
+    padding-bottom: 56px;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .words > :global(p) {
+    max-width: 600px;
+    margin-top: 18px;
+  }
+
+  img {
+    position: relative;
+    width: auto;
+    height: clamp(200px, 26vw, 320px);
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 720px) {
+    .pictured {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .pictured .words {
+      padding-bottom: 20px;
+    }
+
+    /* The stretched sun would run behind the text, so draw it with the picture */
+    .sun {
+      display: none;
+    }
+
+    .picture {
+      position: relative;
+      width: 220px;
+      margin-left: auto;
+    }
+
+    .picture::before {
+      content: '';
+      position: absolute;
+      inset: 30px 0 22px;
+      border-radius: 110px 110px 0 0;
+      background: linear-gradient(40deg, var(--coral), var(--apricot));
+    }
+
+    img {
+      height: 190px;
+    }
+  }
+</style>
