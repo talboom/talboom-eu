@@ -17,7 +17,7 @@ const blogs = allBlogPosts
   .map(post => ({
     title: post.data.title,
     featured: post.data.featured,
-    href: `/blog/${post.slug}`,
+    href: `/blog/${post.id}`,
     description: post.data.description,
     introduction: post.data.introduction || post.data.description,
     date: post.data.date.toLocaleDateString('en-US', {
@@ -41,7 +41,7 @@ const isFeatured = variant === 'featured';
 ---
 
 {isFeatured ? (
-  <!-- Featured Blog page list layout -->
+  /* Featured Blog page list layout */
   <div class="space-y-8">
     {featuredBlogs.map(blog => (
       <a href={blog.href} class="hover:text-blue-600 transition-colors">
@@ -69,7 +69,7 @@ const isFeatured = variant === 'featured';
     ))}
   </div>
 ) : (
-  <!-- Full Blog page list layout -->
+  /* Full Blog page list layout */
   <div class="space-y-8">
     {displayBlogs.map(blog => (
        <a href={blog.href} class="hover:text-blue-600 transition-colors">

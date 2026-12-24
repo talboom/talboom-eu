@@ -20,7 +20,7 @@ The reasons to move away from WhatsApp and toward Signal are well-documented: be
 
 This is the classic network effect problem. Moving to better social technology isn't just an individual choice, it requires your network.
 
-![How to show your are also on Signal](/images/ook-op-signal-preview.png)
+![How to show you are also on Signal](/images/ook-op-signal-preview.png)
 
 ## What are the challenges we face?
 
@@ -46,6 +46,6 @@ What is happening is a visibility problem. People don't know who in their networ
 
 To be clear, I don't want to present this as a silver bullet, but rather as one step toward understanding the problem and determining what we (as a collective) can do to make progress. Moving to better technology is a collective responsibility. We need to create the conditions that make it possible.
 
-So, if you're already on Signal, consider adding the badge. If you're not yet on Signal but you've been thinking about it, this might be the moment. Tou can find the tool at [Signalbadge.eu](https://signalbadge.eu). It is open source and respects your privacy—images are processed locally in your browser.
+So, if you're already on Signal, consider adding the badge. If you're not yet on Signal but you've been thinking about it, this might be the moment. You can find the tool at [Signalbadge.eu](https://signalbadge.eu). It is open source and respects your privacy—images are processed locally in your browser.
 
-Small actions that increase visibility can create conditions for larger shifts. Hopefully this tools helps a little.
+Small actions that increase visibility can create conditions for larger shifts. Hopefully this tool helps a little.

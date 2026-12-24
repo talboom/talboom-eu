@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# talboom.eu
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Personal website and blog of Thijs Talboom, built as a static site with
+[Astro](https://astro.build), React (navigation bar only) and Tailwind CSS 4.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
+Requires Node.js 22.23.4 or newer.
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `npm install`     | Install dependencies                        |
+| `npm run dev`     | Start the dev server at `localhost:4321`    |
+| `npm run check`   | Type-check the project                      |
+| `npm run build`   | Build the production site to `./dist/`      |
+| `npm run preview` | Preview the build locally                   |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Structure
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- `src/pages/`: routes
+- `src/components/`, `src/layouts/`: shared markup
+- `src/content/blog/`: blog posts in Markdown
+- `src/content.config.ts`: blog frontmatter schema
+- `src/styles/global.css`: Tailwind setup and theme
+- `public/`: files copied as-is, including the analytics script
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Blog posts
 
-Any static assets, like images, can be placed in the `public/` directory.
+Add a Markdown file to `src/content/blog/`. `title`, `description` and `date`
+are required. An optional `slug` sets the URL (default: the filename).
+Posts with `published: false` are not built.
 
-## 🧞 Commands
+## Analytics
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`public/analytics.js` posts page views and outbound clicks to `analytics.php`,
+which needs PHP with PDO MySQL and an `analytics` table (`counter_name`,
+`count_value`, `date`). It reads `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS`
+from a `.env` file next to `analytics.php`. Make sure the web server refuses
+requests for `.env`, since that file sits in the web root.

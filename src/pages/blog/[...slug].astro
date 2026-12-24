@@ -1,18 +1,18 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => data.published);
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: post,
   }));
 }
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <Layout title={`${post.data.title} - Thijs Talboom`}>
@@ -40,8 +40,12 @@ const { Content } = await post.render();
                 day: 'numeric'
               })}
             </time>
-            <span class="mx-3">·</span>
-            <span>{post.data.readTime} min read</span>
+            {post.data.readTime && (
+              <>
+                <span class="mx-3">·</span>
+                <span>{post.data.readTime} min read</span>
+              </>
+            )}
           </div>
           <div class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed space-y-4">
             {(post.data.introduction ? post.data.introduction : post.data.description).split('\n\n').map((paragraph: string) => (
