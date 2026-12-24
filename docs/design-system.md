@@ -49,8 +49,9 @@ and the projects page. Set `status` for something without a link yet.
 
 All drawings are faceted and lit from the upper right. They come from
 `scripts/illustrations.py`, so new ones match. Do not mix in photos of objects,
-icons or emoji. Photos of people sit in a circle, cut out in front of a faceted
-plum backdrop with an apricot sun, with blue clothing shifted towards indigo.
+icons or emoji. Photos of people are
+cut out, printed in two colours (indigo to cream) and stand on the bottom edge
+of a plum `Band` with `flush`. Small ones sit in a plum circle.
 Leave the face as it is. The original portrait is `public/images/profile_pic.JPG`.
 
 ## Accessibility
