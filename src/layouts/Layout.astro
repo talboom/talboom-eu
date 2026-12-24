@@ -8,6 +8,8 @@ export interface Props {
   description?: string;
 }
 
+// A page that fills the "hero" slot brings its own navigation
+const hasHero = Astro.slots.has('hero');
 const { title, description = "Thijs Talboom" } = Astro.props;
 ---
 
@@ -23,8 +25,8 @@ const { title, description = "Thijs Talboom" } = Astro.props;
     <script is:inline src="/analytics.js" defer></script>
   </head>
   <body class="bg-white text-gray-900 font-sans">
-    <Navbar client:load />
-    <main class="pt-16">
+    {hasHero ? <slot name="hero" /> : <Navbar client:load />}
+    <main class={hasHero ? undefined : 'pt-16'}>
       <slot />
     </main>
     <Footer />
