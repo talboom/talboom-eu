@@ -1,0 +1,89 @@
+<section class="band" aria-labelledby="nownextlater-title">
+  <div class="inner">
+    <img
+      src="/images/nownextlater.svg"
+      width="450"
+      height="340"
+      alt="Three fanned sheets, the front one a to-do list with its first item ticked"
+    />
+    <div>
+      <h2 id="nownextlater-title">NowNextLater</h2>
+      <p>
+        A daily planner for what is happening now, what is next and what can wait. It is made and
+        hosted in Europe, with no Big Tech anywhere in the stack.
+      </p>
+      <p>
+        The assistant takes text, voice or a photo and suggests changes. Nothing changes until you
+        approve.
+      </p>
+      <a href="https://nownextlater.eu/" target="_blank" rel="noopener noreferrer">
+        Visit nownextlater.eu
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 72px 24px;
+    background: #efbd84;
+    color: #29244f;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 56px;
+    align-items: center;
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  h2 {
+    margin-bottom: 16px;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin-bottom: 14px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    background: #29244f;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  a:hover {
+    background: #4c3568;
+  }
+
+  a:focus-visible {
+    outline: 3px solid #29244f;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .band {
+      padding: 48px 20px;
+    }
+
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+</style>
