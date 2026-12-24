@@ -8,10 +8,10 @@ import Resume from '../components/Resume.astro';
 <Layout title="About Me - Thijs Talboom">
   <PageHeader slot="header" title="About Me" image="/images/finish.svg" />
 
-  <Band tone="apricot">
+  <Band tone="plum" flush>
     <div class="split">
-      <img src="/images/portrait.webp" alt="Thijs Talboom" width="300" height="300" />
-      <div>
+      <img src="/images/portrait.webp" alt="Thijs Talboom" width="900" height="900" />
+      <div class="text">
         <p class="lead">
           Ten years ago, I joined Picnic Technologies, which has since revolutionized the online
           grocery landscape in the Netherlands, Germany and France. I was part of the company's
@@ -40,15 +40,37 @@ import Resume from '../components/Resume.astro';
 
 <style>
   img {
+    align-self: end;
     width: 100%;
-    max-width: 300px;
-    margin: 0 auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: cover;
+    height: auto;
+  }
+
+  .text {
+    padding-bottom: var(--band);
   }
 
   .second {
     margin: 18px 0 10px;
+  }
+
+  @media (min-width: 1100px) {
+    /* The arms reach past the column, so the figure can be larger */
+    img {
+      width: 116%;
+      max-width: none;
+      margin-left: -13%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    img {
+      order: 1;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .text {
+      padding-bottom: 0;
+    }
   }
 </style>
