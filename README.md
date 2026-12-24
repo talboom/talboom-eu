@@ -34,6 +34,11 @@ Add a Markdown file to `src/content/blog/`. `title`, `description` and `date`
 are required. An optional `slug` sets the URL (default: the filename).
 Posts with `published: false` are not built.
 
+## Hosting
+
+`Dockerfile` and `nginx.conf` build the site as Scaleway serves it. See
+[deploying](docs/DEPLOYMENT.md) and [the infrastructure](infra/CLAUDE.md).
+
 ## Analytics
 
 `public/analytics.js` posts page views and outbound clicks to `analytics.php`,
@@ -41,3 +46,5 @@ which needs PHP with PDO MySQL and an `analytics` table (`counter_name`,
 `count_value`, `date`). It reads `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS`
 from a `.env` file next to `analytics.php`. Make sure the web server refuses
 requests for `.env`, since that file sits in the web root.
+
+The Scaleway container has no PHP, so visits are not counted there.
