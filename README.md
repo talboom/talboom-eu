@@ -26,6 +26,7 @@ Requires Node.js 26 (26.15.1 or newer). With nvm, run `nvm use`.
 - `src/styles/system.css`: design tokens and base styles
 - `src/styles/global.css`: Tailwind CSS 4 setup (its reset is what the site uses)
 - `scripts/illustrations.py`: draws the illustrations
+- `scripts/mathijs-font.py`: builds the font of the Mathijs logo
 - `public/`: files copied as-is, including the analytics script
 
 ## Blog posts
