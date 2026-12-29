@@ -28,6 +28,16 @@ nothing else. Write everything else in sentence case.
 
 Classes: `.title`, `.heading`, `.lead`, `.small`, `.link`.
 
+## Mathijs
+
+The Mathijs logo has its own font, used only for that name and its headlines.
+Give text the class `mathijs`, and add `on-dark` on plum and indigo bands.
+Writing "Mathijs" gives the logo with its coloured M; the M in any other word
+takes the text colour. `font-feature-settings: 'ss01'` colours every M.
+
+`scripts/mathijs-font.py` builds the font. The images are in
+`public/images/mathijs`, and the page `/mathijs` shows and offers everything.
+
 ## Components
 
 | Component     | Use                                                              |

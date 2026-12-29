@@ -7,6 +7,20 @@
   font-display: swap;
 }
 
+/* The Mathijs logo as a font: scripts/mathijs-font.py */
+@font-face {
+  font-family: 'Mathijs';
+  src: url('/fonts/mathijs.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* Brighter M for plum and indigo bands */
+@font-palette-values --mathijs-on-dark {
+  font-family: 'Mathijs';
+  base-palette: 1;
+}
+
 :root {
   /* Grounds */
   --indigo: #29244f;
@@ -63,6 +77,15 @@ body {
   font-size: var(--text-heading);
   font-weight: 800;
   line-height: 1.25;
+}
+
+.mathijs {
+  font-family: 'Mathijs', var(--font);
+  font-weight: 800;
+}
+
+.mathijs.on-dark {
+  font-palette: --mathijs-on-dark;
 }
 
 .lead {

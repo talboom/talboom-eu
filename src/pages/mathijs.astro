@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Band from '../components/Band.astro';
+import Button from '../components/Button.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const logos = [
+  { file: 'logo', name: 'Colour', use: 'For white and very light backgrounds', ground: 'white' },
+  { file: 'logo-on-dark', name: 'Colour on dark', use: 'For dark backgrounds', ground: 'indigo' },
+  { file: 'logo-indigo', name: 'Indigo', use: 'For light colours', ground: 'apricot' },
+  { file: 'logo-white', name: 'White', use: 'For strong colours', ground: 'plum' },
+  { file: 'logo-black', name: 'Black', use: 'For printing in one colour', ground: 'white' },
+];
+const icons = [
+  { file: 'm.svg', name: 'M', ground: 'white' },
+  { file: 'm-on-dark.svg', name: 'M on dark', ground: 'indigo' },
+  { file: 'app-icon-light.png', name: 'App icon, light', ground: 'apricot' },
+  { file: 'app-icon-dark.png', name: 'App icon, dark', ground: 'apricot' },
+];
+---
+
+<Layout title="Mathijs logo and font" description="The Mathijs logo and font, to download.">
+  <PageHeader slot="header" title="Mathijs logo and font">
+    <p class="lead">Every version of the logo, and the font that writes it.</p>
+  </PageHeader>
+
+  <Band tone="blush" labelledby="logo-title">
+    <h2 class="title" id="logo-title">Logo</h2>
+    <ul class="cards">
+      {logos.map(({ file, name, use, ground }) => (
+        <li>
+          <div class:list={['tile', ground]}><img src={`/images/mathijs/${file}.svg`} alt="" width="518" height="142" /></div>
+          <h3 class="heading">{name}</h3>
+          <p>{use}</p>
+          <p class="files">
+            <a class="link" href={`/images/mathijs/${file}.svg`} download={`mathijs-${file}.svg`} aria-label={`Download ${name} as SVG`}>SVG</a>
+            <a class="link" href={`/images/mathijs/${file}.png`} download={`mathijs-${file}.png`} aria-label={`Download ${name} as PNG`}>PNG</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Band>
+
+  <Band tone="plum" labelledby="font-title">
+    <h2 class="title" id="font-title">Font</h2>
+    <p class="sample mathijs on-dark" lang="nl">Mathijs</p>
+    <p class="alphabet mathijs on-dark" aria-hidden="true">
+      ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;!?€
+    </p>
+    <p class="text">
+      Write "Mathijs" and the logo appears, with its coloured M. In other words the folded M takes the colour of the
+      text. Apps that cannot show colour fonts draw the whole name in one colour.
+    </p>
+    <p class="action"><Button href="/fonts/mathijs.ttf">Download the font</Button></p>
+    <p class="small">
+      Based on Open Sans, free to use under the <a href="/fonts/mathijs-LICENSE.txt">SIL Open Font License</a>.
+    </p>
+  </Band>
+
+  <Band tone="blush" labelledby="icon-title">
+    <h2 class="title" id="icon-title">Icons</h2>
+    <ul class="cards icons">
+      {icons.map(({ file, name, ground }) => (
+        <li>
+          <div class:list={['tile', ground]}><img src={`/images/mathijs/${file}`} alt="" width="120" height="100" loading="lazy" /></div>
+          <h3 class="heading">{name}</h3>
+          <a class="link" href={`/images/mathijs/${file}`} download={`mathijs-${file}`} aria-label={`Download ${name}`}>Download</a>
+        </li>
+      ))}
+    </ul>
+  </Band>
+</Layout>
+
+<style>
+  .cards {
+    margin-top: 32px;
+  }
+
+  .icons {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  }
+
+  .tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 18px;
+  }
+
+  .tile img {
+    width: 70%;
+    height: auto;
+  }
+
+  .icons img {
+    width: 120px;
+    height: 100px;
+    object-fit: contain;
+  }
+
+  .white {
+    background: var(--white);
+  }
+
+  .indigo {
+    background: var(--indigo);
+  }
+
+  .apricot {
+    background: var(--apricot);
+  }
+
+  .plum {
+    background: var(--plum);
+  }
+
+  .files {
+    display: flex;
+    gap: 24px;
+  }
+
+  .sample {
+    margin-top: 32px;
+    font-size: var(--text-display);
+    line-height: 1.2;
+  }
+
+  .alphabet {
+    margin-top: 14px;
+    font-size: var(--text-title);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .text {
+    max-width: var(--reading);
+    margin-top: 24px;
+  }
+
+  .action {
+    margin: 24px 0;
+  }
+
+  .small a {
+    text-decoration: underline;
+  }
+</style>
